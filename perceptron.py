@@ -6,3 +6,6 @@ class Perceptron:
         self.learning_rate = learning_rate
         self.weights = np.zeros(input_size)
         self.bias = 0.0
+
+    def sigmoid(self, z):
+        return 1 / (1 + np.exp(-z))
