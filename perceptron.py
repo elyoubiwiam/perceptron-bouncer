@@ -1,0 +1,8 @@
+import numpy as np
+
+
+class Perceptron:
+    def __init__(self, input_size, learning_rate=0.1):
+        self.learning_rate = learning_rate
+        self.weights = np.zeros(input_size)
+        self.bias = 0.0
