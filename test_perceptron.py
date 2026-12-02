@@ -46,3 +46,55 @@ def test_sigmoid_handles_array_input():
     expected = 1 / (1 + np.exp(-input_array))
 
     assert np.allclose(output, expected), "Sigmoid should handle vector input correctly"
+
+def test_predict_probability_single_input_returns_valid_probability():
+    p = Perceptron(input_size=2)
+    p.weights = np.array([0.5, -0.5])
+    p.bias = 0.0
+
+    result = p.predict_probability(np.array([1, 1]))
+
+    assert isinstance(result, float)
+    assert 0.0 <= result <= 1.0
+
+
+def test_predict_probability_batch_input_returns_array_of_probabilities():
+    p = Perceptron(input_size=2)
+    p.weights = np.array([0.5, -0.5])
+    p.bias = 0.0
+
+    result = p.predict_probability(np.array([[1, 1], [0, 0]]))
+
+    assert isinstance(result, np.ndarray)
+    assert result.shape == (2,)
+    assert np.all(result >= 0) and np.all(result <= 1)
+
+
+def test_predict_probability_is_half_when_weighted_sum_is_zero():
+    p = Perceptron(input_size=2)
+    p.weights = np.array([0.5, -0.5])
+    p.bias = 0.0
+
+    result = p.predict_probability(np.array([1, 1]))
+
+    assert np.isclose(result, 0.5)
+
+
+def test_predict_returns_one_when_bias_pushes_output_high():
+    p = Perceptron(input_size=2)
+    p.weights = np.array([10, 10])
+    p.bias = 5.0
+
+    result = p.predict(np.array([1, 0]))
+
+    assert result == 1
+
+
+def test_predict_returns_zero_when_bias_pushes_output_low():
+    p = Perceptron(input_size=2)
+    p.weights = np.array([10, 10])
+    p.bias = -15.0
+
+    result = p.predict(np.array([1, 0]))
+
+    assert result == 0

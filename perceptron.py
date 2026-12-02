@@ -9,3 +9,11 @@ class Perceptron:
 
     def sigmoid(self, z):
         return 1 / (1 + np.exp(-z))
+
+    def predict_probability(self, X):
+        z = np.dot(X, self.weights) + self.bias
+        return self.sigmoid(z)
+
+    def predict(self, X):
+        probabilities = self.predict_probability(X)
+        return (probabilities >= 0.5).astype(int)
